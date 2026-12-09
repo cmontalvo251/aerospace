@@ -264,7 +264,37 @@ mout = stateout[:,4]
 
 vout = np.sqrt(vxout**2+vzout**2)
 
-print(xout[-1],zout[-1],vxout[-1],vzout[-1],mout[-1])
+##COMPUTE ORBITAL ELEMENTS
+print(xout[-1],zout[-1],vxout[-1],vzout[-1],mout[-1],mu)
+rx = 66379#xout[-1]
+ry = 704535#zout[-1]
+vx = -2257#vxout[-1]
+vy = 634#vzout[-1]
+r = np.sqrt(rx**2 + ry**2)
+v = np.sqrt(vx**2 + vy**2)
+h = rx*vy - ry*vx
+a = 1/(2/r - v**2/mu)
+e = np.sqrt(1 - h**2/(a*mu))
+print('Orbital Elements')
+print('R = ',r)
+print('V = ',v)
+print('h = ',h)
+print('Semi-major axis:', a)
+print('Eccentricity:', e)
+##Eccentricity Vector
+ex = 1/mu*((v**2 - mu/r)*rx - (np.dot([rx,ry],[vx,vy]))*vx)
+ey = 1/mu*((v**2 - mu/r)*ry - (np.dot([rx,ry],[vx,vy]))*vy)
+print('Eccentricity Vector:', ex,ey)
+omega = np.arctan2(ey,ex)
+nu = np.arccos((a*(1-e**2)-r)/(e*r))
+print('True Anomaly:', nu*180/np.pi)
+#Apogee and Perigee
+ra = a*(1+e)
+rp = a*(1-e)
+print('Apogee:', ra)
+print('Perigee:', rp)
+import sys
+sys.exit()
 
 plt.figure()
 plt.plot(tout,vout)
